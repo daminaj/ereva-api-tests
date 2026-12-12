@@ -80,15 +80,19 @@ jobs:
     permissions: { pages: write, id-token: write }
     environment: { name: github-pages }
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { path: site }
-      - run: |
-          mkdir -p site
-          cat > site/index.html <<'HTML'
-          <h1>Ereva API test reports</h1>
-          <ul><li><a href="pytest-report/reports/pytest.html">pytest report</a></li>
-          <li><a href="newman-report/report.html">Newman (Postman) report</a></li></ul>
-          HTML
+      - name: Build HTML report from JUnit results
+        run: |
+          python3 scripts/junit_report.py --out site/index.html \
+            --title "Ereva API" \
+            --subtitle "pytest and Postman/Newman suites for a NestJS + Supabase ticketing API: business rules, JSON Schema contracts and a 401/403 access-control matrix." \
+            --group "pytest=site/pytest-report/reports/junit.xml" \
+            --group "Postman / Newman=site/newman-report/junit.xml" \
+            --known "403_before_validation" \
+            --link "pytest HTML report=pytest-report/reports/pytest.html" \
+            --link "Newman HTML report=newman-report/report.html"
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
       - uses: actions/deploy-pages@v4
