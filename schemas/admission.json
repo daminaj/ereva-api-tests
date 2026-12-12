@@ -1,0 +1,2 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","required":["valid","result","reason"],
+ "properties":{"valid":{"type":"boolean"},"result":{"enum":["admitted","already_used","invalid","unpaid","cancelled","wrong_event"]},"reason":{"type":"string"}}}

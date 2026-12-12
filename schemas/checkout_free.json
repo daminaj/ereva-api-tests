@@ -1,0 +1,7 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object",
+ "required":["orderId","referenceCode","totalAmount","currency","tickets"],
+ "properties":{
+  "orderId":{"type":"string"},"referenceCode":{"type":"string","pattern":"^ERV-"},
+  "totalAmount":{"const":0},
+  "tickets":{"type":"array","minItems":1,"items":{"type":"object","required":["id","ticketCode","qrPayload","status"],
+    "properties":{"ticketCode":{"type":"string","pattern":"^TKT-"},"qrPayload":{"type":"string","pattern":"^ereva:t:"},"status":{"const":"valid"}}}}}}

@@ -1,0 +1,13 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object",
+ "required":["id","title","startTime","endTime","organizerSlug","minPriceAmount","currency","totalCapacity","availableCapacity","status","availability"],
+ "properties":{
+  "id":{"type":"string","format":"uuid"},
+  "title":{"type":"string","minLength":3},
+  "startTime":{"type":"string"},"endTime":{"type":"string"},
+  "organizerSlug":{"type":"string"},
+  "minPriceAmount":{"type":"integer","minimum":0},
+  "currency":{"enum":["USD","NGN","GBP","EUR","CAD"]},
+  "totalCapacity":{"type":"integer","minimum":0},
+  "availableCapacity":{"type":"integer","minimum":0},
+  "status":{"enum":["published","cancelled"]},
+  "availability":{"type":"string"}}}
