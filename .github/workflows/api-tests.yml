@@ -83,6 +83,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { path: site }
       - run: |
+          mkdir -p site
           cat > site/index.html <<'HTML'
           <h1>Ereva API test reports</h1>
           <ul><li><a href="pytest-report/reports/pytest.html">pytest report</a></li>
